@@ -70,7 +70,7 @@ const models = [
   {n:4,  name:"Lotus Biru Langit",          desc:"Bunga teratai garis, nuansa biru lembut",             land:false},
   {n:5,  name:"The Wedding Mawar Biru",     desc:"Abu gelap, bingkai belah ketupat & mawar biru",       land:true},
   {n:6,  name:"Navy Rose Heksagon",         desc:"Biru navy, bingkai heksagon emas",                    land:true},
-  {n:7,  name:"Rustic Daun Hijau",          desc:"Amplop lipat, sapuan hijau-cokelat & segel lilin",    land:true},
+  {n:7,  name:"Rustic Daun Hijau",          desc:"Amplop lipat, sapuan hijau-cokelat & segel lilin",    land:true, photos:[["a","Tertutup"],["c","Dibuka"],["d","Bagian dalam"],["b","Kartu isi"]]},
   {n:8,  name:"Peach Blossom",              desc:"Peach lembut, bunga & segel lilin emas",              land:false},
   {n:9,  name:"Wayang Klasik",              desc:"Nuansa Jawa, gunungan & siluet wayang",               land:true},
   {n:10, name:"Pampas Rustic Peach",        desc:"Peach hangat, pampas & bunga kering",                 land:true},
@@ -86,8 +86,7 @@ list.innerHTML = models.map(m => `
     </div>
     <figure class="hero" data-src="img/m${pad(m.n)}.jpg" data-cap="No. ${m.n} · ${m.name}"><img loading="lazy" src="img/m${pad(m.n)}.jpg" alt="Model ${m.n}"></figure>
     <div class="photos">
-      <figure data-src="img/${pad(m.n)}a.jpg" data-cap="No. ${m.n} · Depan"><img loading="lazy" src="img/${pad(m.n)}a.jpg" alt="Model ${m.n} depan"><figcaption>Depan</figcaption></figure>
-      <figure data-src="img/${pad(m.n)}b.jpg" data-cap="No. ${m.n} · Belakang"><img loading="lazy" src="img/${pad(m.n)}b.jpg" alt="Model ${m.n} belakang"><figcaption>Belakang</figcaption></figure>
+      ${(m.photos||[["a","Depan"],["b","Belakang"]]).map(([s,l])=>`<figure data-src="img/${pad(m.n)}${s}.jpg" data-cap="No. ${m.n} · ${l}"><img loading="lazy" src="img/${pad(m.n)}${s}.jpg" alt="Model ${m.n} ${l}"><figcaption>${l}</figcaption></figure>`).join("")}
     </div>
   </article>`).join("");
 
