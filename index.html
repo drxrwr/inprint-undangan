@@ -28,7 +28,10 @@
   .title{flex:1;min-width:0}
   .title h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1.15}
   .title span{font-size:13px;color:var(--muted)}
-  .price{display:inline-block;margin-top:6px;background:var(--gold);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+  .head{flex-wrap:wrap}
+  .head .title{order:3;flex-basis:100%}
+  .head .pick{margin-left:auto}
+  .price{display:inline-block;margin-top:0;white-space:nowrap;font-size:15px!important;padding:6px 14px!important;background:var(--gold);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
   .pick{flex:0 0 auto;border:1px solid var(--gold);background:transparent;color:var(--gold);font:600 13px Jost,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
   .pick.done{background:var(--gold);color:#fff}
   .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
@@ -84,7 +87,7 @@ list.innerHTML = models.map(m => `
   <article class="card" id="model-${m.n}">
     <div class="head">
       <div class="num">${m.n}</div>
-      <div class="title"><h2>${m.name}</h2><span>${m.desc}</span>${m.price?`<div class="price">${m.price}</div>`:""}</div>
+      ${m.price?`<div class="price">${m.price}</div>`:""}<div class="title"><h2>${m.name}</h2><span>${m.desc}</span></div>
       <button class="pick" data-n="${m.n}">Pilih</button>
     </div>
     <figure class="hero" data-src="img/m${pad(m.n)}.jpg" data-cap="No. ${m.n} · ${m.name}"><img loading="lazy" src="img/m${pad(m.n)}.jpg" alt="Model ${m.n}"></figure>
