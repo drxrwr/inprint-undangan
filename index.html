@@ -26,6 +26,7 @@
   .title{flex:1;min-width:0}
   .title h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1.15}
   .title span{font-size:13px;color:var(--muted)}
+  .price{display:inline-block;margin-top:6px;background:var(--gold);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
   .pick{flex:0 0 auto;border:1px solid var(--gold);background:transparent;color:var(--gold);font:600 13px Jost,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
   .pick.done{background:var(--gold);color:#fff}
   .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
@@ -56,14 +57,14 @@
 
 <main id="list"></main>
 
-<footer>Warna hasil cetak bisa sedikit berbeda dari foto.</footer>
+<footer>Nama &amp; tulisan pada contoh hanya ilustrasi. Warna hasil cetak bisa sedikit berbeda dari foto.</footer>
 
 <div class="lb" id="lb"><div class="cap" id="lbcap"></div><img id="lbimg" alt=""><button class="x" id="lbx">Tutup</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const models = [
-  {n:1,  name:"Save the Date Hitam Emas",   desc:"Hitam elegan, aksen daun emas · bagian dalam marmer", land:true},
+  {n:1,  name:"Save the Date Hitam Emas",   desc:"Hitam elegan, aksen daun emas · bagian dalam marmer", land:true, price:"Rp 1.000 / pcs"},
   {n:2,  name:"Floral Cokelat & Salmon",    desc:"Amplop cokelat motif bunga · dalam salmon",          land:false},
   {n:3,  name:"Navy Marble Wax Seal",       desc:"Marmer biru-emas dengan segel lilin",                 land:false},
   {n:4,  name:"Lotus Biru Langit",          desc:"Bunga teratai garis, nuansa biru lembut",             land:false},
@@ -80,7 +81,7 @@ list.innerHTML = models.map(m => `
   <article class="card" id="model-${m.n}">
     <div class="head">
       <div class="num">${m.n}</div>
-      <div class="title"><h2>${m.name}</h2><span>${m.desc}</span></div>
+      <div class="title"><h2>${m.name}</h2><span>${m.desc}</span>${m.price?`<div class="price">${m.price}</div>`:""}</div>
       <button class="pick" data-n="${m.n}">Pilih</button>
     </div>
     <figure class="hero" data-src="img/m${pad(m.n)}.jpg" data-cap="No. ${m.n} · ${m.name}"><img loading="lazy" src="img/m${pad(m.n)}.jpg" alt="Model ${m.n}"></figure>
